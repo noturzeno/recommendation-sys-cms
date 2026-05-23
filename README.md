@@ -1,509 +1,291 @@
-# X Bird - Multi-Vendor Marketplace & CMS Platform
+# Recommendation System CMS
 
-## About X Bird
+Laravel 12 backend for a shop and coupon discovery platform: an **admin panel** (Blade + server-side DataTables) and a **JSON API** for a separate storefront frontend. Content, shops, offers, site layouts, and customer data are managed here; public pages are served by API consumers, not by server-rendered storefront routes in this repo.
 
-X Bird is a multi-vendor marketplace and content management platform built with Laravel 12. It connects vendors (shops/businesses) with customers, providing a full-featured admin panel, CMS with a visual page builder, blog system, coupon management, onboarding flows, and comprehensive analytics. The platform supports multilingual content (English and Traditional Chinese), role-based access control, and a rich set of admin tools.
+## What This Application Does
+
+- **Admin (`/admin`)** — Manage shops, categories, simple coupons, blog/CMS content, site page layouts (home, coupons listing, FAQ, guide, search results, etc.), promotion landing pages, FAQ content, customers, analytics, and system settings.
+- **Public API (`/api`)** — Read-only (and authenticated customer) endpoints for home, shops, blog, search, FAQ, guide, promotion landings, and click tracking.
+- **Auth** — Sanctum for API tokens; session-based admin login at `/letadminin`; customer registration and login via API and minimal web auth views.
+- **Merchant intake** — Public form at `/merchant-info` for merchant profile submissions.
+
+Multilingual content uses English (`en`) and Traditional Chinese (`tc`) via `*_en` / `*_tc` fields and `lang/en`, `lang/tc`.
 
 ## Key Features
 
-### User Management & Authentication
-- Three-tier role system: Admin, Vendor, Customer with granular Spatie permissions
-- Secure authentication with Laravel Sanctum API tokens
-- Role-based middleware: `super-admin`, `editor-admin`, `staff-admin` for admin area
-- Email verification and password reset functionality
-- Account status management (active, blacklisted, pending, suspended)
-- User profile management with preferences, member levels, and institution details
-- Separate registration and login flows for customers and vendors
-- Admin first-time password setup at `/admin/setup-password`
-- Invitation-based customer onboarding with email verification
+### Admin
 
-### Shop & Vendor Management
-- Full vendor shop CRUD with multilingual content (English & Traditional Chinese)
-- Shop categories with hierarchical category groups and filter options
-- Shop galleries, amenities, and promotions
-- Shop products management
-- Review and rating system for shops
-- Vendor branch management (with `user_vendors`/`vendor_branches` relationships)
+| Area | Highlights |
+|------|------------|
+| **Shops** | CRUD, listing cards, promotions, moderated reviews, gallery/products, sponsorship fields |
+| **Categories** | Groups, filter options, per-category listing page editor |
+| **Simple coupons** | CRUD, CSV import/export, listing FAQ sections, blog pivots |
+| **Site pages** | Home, coupons page, FAQ/guide/search-result banners, about us, collaboration, notification slides |
+| **Content** | Blog posts/categories, legal documents, contact submissions, popups (also under Promote) |
+| **CMS** | Zenobuilder page/template builder (`/admin/cms/pages`, `/admin/cms/templates`) |
+| **Promote** | Popups, invite banners, ad placements (AdSense/custom), email mailing |
+| **Marketing data** | Promotion landing pages, merchant profiles (submissions), coupon listing FAQ |
+| **Users** | Staff users + dedicated **customers** table (import, bulk actions, verification) |
+| **System** | Dashboard, analytics export, health metrics, roles/permissions, sessions, activity log, bug reports to Slack |
 
-### CMS & Content Management
-- Visual CMS page builder powered by **Zenobuilder** (`/admin/cms/pages`)
-- CMS templates and template blocks management
-- Scheduled content publishing (`cms:publish-scheduled` console command runs every minute)
-- Blog system with blog categories, posts, and multilingual support
-- Legal documents management
-- Dynamic popups with sort-order and scheduling
-- Contact form submissions management
-- Invite banners for marketing campaigns
+Admin listing pages follow the **server-side DataTables** pattern (see `.cursor/rules/admin-listing-table-standard.mdc`).
 
-### Coupon & Discount System
-- Coupon CRUD with bulk creation, import (Excel), and export
-- Coupon validation endpoint for real-time checks
-- Product restrictions, location restrictions, and customer-specific coupon assignments
-- Blog-post coupon pivots
-- Advanced discount types (percentage and fixed amount)
-- Timeslot groups with discount pricing
+### Public API (storefront)
 
-### Analytics & Tracking
-- Click tracking analytics for courses, timeslots, vendors, filters, and page views
-- User login session tracking with device/browser metadata
-- Activity logging for all major user actions
-- System health metrics with scheduled `system:check-health` (every 5 minutes)
-- Admin dashboard stats and chart data APIs
+- `GET /api/home` — Homepage payload
+- `GET /api/shops`, `/api/shops/{slug}`, reviews meta
+- `GET /api/search/*` — Global search (shops, offers, info)
+- `GET /api/blog/*` — Posts and meta
+- `GET /api/faq`, `/api/guide` — Page content
+- `GET /api/promotion-landings/{slug}`
+- `POST /api/click-tracking/*` — Anonymous tracking (course/timeslot/vendor/filter/shop-view/page-view; some names are legacy)
+- `GET /api/auth/customer-login-options` — Enabled customer login methods from system settings
 
-### Onboarding System
-- Multi-step onboarding flow for new vendors/users (web + API)
-- Admin can view and manage onboarding progress
-- Progress tracking per step via `user_onboarding_progress`
+### Customer portal API (Sanctum, `Customer` model only)
 
-### Additional Features
-- Multilingual SEO meta titles and descriptions per page/course/shop
-- Sitemap generation (`spatie/laravel-sitemap`, `GenerateSitemap` command)
-- Slack integration for real-time notifications, bug reports, and error alerts
-- Geographic hierarchy: Regions → Districts → Areas (seeded)
-- Repository pattern for clean data access layer
-- Service layer architecture for business logic separation
-- Global helper functions via `app/Helpers/general.php`
-- Scheduled console commands (health checks, CMS publishing)
+- `GET /api/customer/profile`, `/account`, `/coupons`, `/reviews`, `/favorites`
+
+### Authentication API
+
+- Register/login (customer & vendor register endpoint), profile, password reset, email verification, logout
+- Onboarding flows under `/api/onboarding/*` (progress, steps, flows)
 
 ## Technology Stack
 
 ### Backend
-- **Framework**: Laravel 12 (PHP ^8.2)
-- **Authentication**: Laravel Sanctum ^4.2 (stateful SPA + optional bearer tokens)
-- **Permissions**: Spatie Laravel Permission ^6.21 (roles, model permissions)
-- **Database**: SQLite (default), MySQL/PostgreSQL compatible
-- **Queue System**: Database-driven job queues
-- **Cache**: Database cache driver (Redis vars available in `.env`)
-- **Session**: Database session storage
-- **File Storage**: Local filesystem with S3 support (AWS keys in config)
-- **Excel**: PHPOffice/PhpSpreadsheet (coupon import/export)
-- **Slack**: `slack-php/slack-block-kit` + custom `SlackService`
-- **Sitemap**: `spatie/laravel-sitemap`
-- **Testing**: PHPUnit 11 (small test suite — 4 test files)
 
-### Frontend
-- **CSS**: Tailwind CSS via **CDN** (`cdn.tailwindcss.com`) + `public/css/index.css`
-- **Admin CSS/JS**: Prebuilt static assets under `public/assets/admin/`
-- **CMS Builder**: Zenobuilder assets under `public/assets/zenobuilder/`
-- **Icons**: Font Awesome via CDN + local copy under `public/assets/fontawesome/`
-- **JavaScript**: Prebuilt static files in `public/js/` (`csrf-handler.js`, `click-tracking.js`, `onboarding.js`, etc.)
-- **HTTP Client**: Axios (from npm, used in static JS)
-- **Dialogs**: SweetAlert2 via CDN
+| Package / area | Purpose |
+|----------------|---------|
+| Laravel 12, PHP ^8.2 | Application framework |
+| Laravel Sanctum ^4.2 | API tokens + stateful SPA support |
+| Spatie Permission ^6.21 | Admin roles and permissions |
+| Spatie Sitemap ^7.3 | Sitemap generation (`GenerateSitemap` command) |
+| PhpSpreadsheet ^5.2 | Simple coupon CSV import/export |
+| `unisharp/laravel-filemanager` | Admin media picker (`/admin/filemanager`) |
+| `ezyang/htmlpurifier` | HTML sanitization (e.g. notification slides) |
+| `slack-php/slack-block-kit` | Slack notifications |
+| SQLite (default) / MySQL / PostgreSQL | Database |
+| Database queue, cache, sessions | Default drivers in `.env.example` |
 
-> **Note**: There is **no Vite build pipeline** in this repository (no `vite.config.js`). Frontend assets are prebuilt/static files served from `public/`. The `npm run dev` reference in `composer run dev` is a legacy script and does not apply to the current frontend.
+### Frontend (this repo)
 
-### Development Tools
-- **Code Quality**: Laravel Pint ^1.24
-- **Log Monitoring**: Laravel Pail ^1.2.2
-- **REPL**: Laravel Tinker
-- **Containerized Dev**: Laravel Sail ^1.41
-- **Concurrency**: `concurrently` (npm) for running multiple services
-- **API Documentation**: `collection.json` and `auth_collection.json` for Postman/Insomnia
+- **No Vite/webpack app** — No `vite.config.js`; assets are static under `public/`.
+- **Admin UI** — `public/assets/admin/`, Tailwind via CDN in admin layout, jQuery DataTables on listing pages.
+- **CMS builder** — Prebuilt Zenobuilder bundles in `public/assets/zenobuilder/` (no `packages/zenobuilder` in tree).
+- **JS** — `public/js/` (`csrf-handler.js`, `click-tracking.js`, `onboarding.js`, etc.).
+- **npm** — `axios` and `concurrently` only; scripts: `zenobuilder:prepare` / `zenobuilder:sync` require a separate zenobuilder package if you maintain builder sources elsewhere.
+
+### Development
+
+- Laravel Pint, Pail, Sail, PHPUnit 11
+- `composer run test` — PHPUnit with config clear
+- `composer run dev` — Runs server, queue, Pail, and `npm run dev`; **`package.json` has no `dev` script**, so use the commands below unless you add one
 
 ## Requirements
 
-- **PHP**: 8.2 or higher
-- **Composer**: Latest version
-- **Node.js**: 18+ and npm (for `axios`/`concurrently` only — no build step required)
-- **Database**: SQLite (default), MySQL 8.0+, or PostgreSQL 13+
-- **Web Server**: Apache 2.4+ or Nginx 1.18+
+- PHP 8.2+
+- Composer
+- Node.js 18+ and npm (optional; only for npm scripts / `composer run dev`)
+- SQLite (default), MySQL 8+, or PostgreSQL 13+
+- Apache or Nginx pointing at `public/`
 
 ## Installation
 
-### 1. Clone and Setup
-```bash
-git clone <repository-url>
-cd vo_xbirds
-```
+### 1. Project setup
 
-### 2. Install Dependencies
 ```bash
+cd recommendation-sys-cms
 composer install
-npm install
+npm install   # optional
 ```
 
-### 3. Environment Configuration
+### 2. Environment
+
 ```bash
 cp .env.example .env
 php artisan key:generate
 ```
 
-### 4. Database Configuration
-Edit `.env` with your database credentials:
+Configure the database in `.env` (SQLite is default):
 
-**SQLite (Default):**
 ```env
 DB_CONNECTION=sqlite
 ```
 
-**MySQL:**
-```env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=xbird
-DB_USERNAME=your_username
-DB_PASSWORD=your_password
-```
+For MySQL, set `DB_CONNECTION`, `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`.
 
-### 5. Database Setup
+### 3. Database
+
 ```bash
-# Run all 58 migrations
-php artisan migrate
-
-# Seed with roles, users, locations, CMS, shops, coupons, etc.
+php artisan migrate    # ~100 migrations
 php artisan db:seed
-
-# Publish Spatie Permission migrations if needed
-php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvider"
 ```
 
-### 6. Storage Link
+Seeding creates roles/permissions, locations, users, CMS templates, categories/shops, simple coupons, FAQ, and ad placement slots. Spatie permission tables are created by migrations; publishing the provider is only needed if you customize permission config.
+
+### 4. Storage
+
 ```bash
 php artisan storage:link
 chmod -R 775 storage bootstrap/cache
 ```
 
-### 7. Start Development Server
-```bash
-# Simple server
-php artisan serve
+### 5. Run locally
 
-# Full environment (server + queue worker + log monitor)
-composer run dev
+```bash
+php artisan serve
+# In another terminal (recommended):
+php artisan queue:listen
 ```
 
-The application will be available at `http://localhost:8000`.
+Admin UI: `http://localhost:8000/letadminin`  
+Health check: `GET /up`
 
-`composer run dev` starts concurrently:
-- Laravel development server (port 8000)
-- Queue worker for background jobs
-- Pail log monitoring
+Default seeded admin credentials are defined in `database/seeders/UsersTableSeeder.php` (change after first login in production).
 
-**Additional scripts:**
-- `composer run test` — Run PHPUnit tests with config clearing
+## User Roles
 
-## User Roles & Permissions
+### Admin (Spatie)
 
-### Admin Roles (Spatie)
-- **`super-admin`** — Full platform access
-- **`editor-admin`** — Content and CMS management
-- **`staff-admin`** — Operational/support access
+- `super-admin`, `editor-admin`, `staff-admin` — enforced on `/admin` via `custom.auth` and `role:...` middleware
+- Granular permissions for dashboard, users, customers, CMS, content, promote, reviews, system settings, sessions, etc. (`RolesAndPermissionsSeeder`)
 
-**Admin permissions include:**
-- `approve_vendors`, `manage_all_courses`, `view_analytics`
-- `manage_blog_posts`, `manage_popups`, `manage_users`
-- `view_financial_reports`, `manage_system_settings`
-- `view user sessions`, `force logout users`, etc.
+### Application roles (`users.role`)
 
-### Vendor Role
-- `create_course`, `edit_course`, `delete_course`
-- `manage_discounts`, `manage_coupons`
-- `view_order_history`, `manage_timeslots`
-- `respond_to_reviews`, `upload_course_materials`
+- Staff **admin** users authenticate for the panel
+- **Customers** live in the `customers` table (with optional OAuth identities); portal APIs use the `Customer` model, not `User`
+- Vendor web login returns **410 Gone** (`/vendor-login`); vendor registration API may still exist for legacy integrations
 
-### Customer Role
-- `book_course`, `manage_wishlist`, `leave_review`
-- `view_course_history`, `download_materials`
-- `manage_profile`, `cancel_booking`
+## API Overview
 
-## Multilingual Support
+Base URL: `/api` (see `routes/api.php`).
 
-Supports English (`en`) and Traditional Chinese (`tc`):
+**Public read**
 
-- **DB fields**: `*_en`, `*_tc` columns on courses, shops, categories, blog posts, CMS pages, etc.
-- **SEO**: `meta_title_en/tc`, `meta_description_en/tc`
-- **Language files**: `lang/en/` and `lang/tc/`
-- **Locale middleware**: `SetLocale` applied on frontend routes
-- **Fallback**: Graceful fallback to English when translation is missing
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/api/home` | Home page data |
+| GET | `/api/shops`, `/api/shops/meta`, `/api/shops/{slug}` | Shop listing and detail |
+| GET | `/api/shops/{slug}/reviews` | Shop reviews |
+| GET | `/api/search/meta`, `.../shops`, `.../offers`, `.../info` | Search |
+| GET | `/api/blog/meta`, `/api/blog/posts`, `/api/blog/posts/{slug}` | Blog |
+| GET | `/api/faq`, `/api/guide` | Static page APIs |
+| GET | `/api/promotion-landings/{slug}` | Promotion landing |
+| POST | `/api/click-tracking/*` | Analytics beacons |
 
-## API Documentation
+**Auth**
 
-### Authentication Endpoints
-- `POST /api/login` — User authentication (returns Sanctum token)
-- `POST /api/register` — Customer registration
-- `POST /api/vendor-register` — Vendor registration
-- `POST /api/logout` — Token revocation (authenticated)
-- `GET /api/profile` — Get user profile
-- `PUT /api/profile` — Update user profile
-- `PUT /api/change-password` — Change password
-- `POST /api/forgot-password` — Send password reset email
-- `POST /api/reset-password` — Reset password with token
-- `POST /api/email/verification-notification` — Resend verification email
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/login`, `/api/register`, `/api/vendor-register` | Auth |
+| POST | `/api/forgot-password`, `/api/reset-password` | Password reset |
+| GET/PUT | `/api/profile`, `/api/change-password` | Profile (Sanctum) |
+| POST | `/api/logout` | Logout |
+| * | `/api/onboarding/*` | Onboarding (Sanctum) |
+| GET | `/api/customer/*` | Customer portal (Sanctum, customer only) |
 
-### Click Tracking Endpoints (no auth required)
-- `POST /api/click-tracking/course/{id}` — Track course click
-- `POST /api/click-tracking/timeslot/{id}` — Track timeslot click
-- `POST /api/click-tracking/vendor/{id}` — Track vendor click
-- `POST /api/click-tracking/filter` — Track filter interaction
-- `POST /api/click-tracking/page-view` — Track page view
-
-### Onboarding Endpoints (Sanctum authenticated)
-- `GET /api/onboarding` — Get onboarding steps
-- `POST /api/onboarding/{step}` — Submit onboarding step
-- `GET /api/onboarding/progress` — Get progress summary
-
-### Admin JSON APIs
-- `GET /admin/api/users/search` — Search users
-- `GET /admin/api/courses/search` — Search courses
-- `GET /admin/api/categories/search` — Search categories
-- `GET /admin/api/tags/search` — Search tags
-- `GET /admin/api/dashboard/stats` — Dashboard statistics
-- `GET /admin/api/dashboard/charts` — Dashboard chart data
-
-### Public Endpoints
-- `GET /` — Homepage
-- `GET /search` — Search results page
-- `GET /api/search` — AJAX search endpoint
-- `GET /courses` — Course/shop listing
-- `GET /courses/{slug}` — Individual course/shop detail
-
-**API Collections**: Import `collection.json` and `auth_collection.json` into Postman or Insomnia for full documentation with examples.
+Web routes (`routes/web.php`): CSRF refresh, merchant submission, auth views, admin includes, empty customer placeholder, 404 fallback for everything else.
 
 ## Testing
 
 ```bash
-# Run all tests
 php artisan test
-
-# Run specific suites
-php artisan test --testsuite=Feature
-php artisan test --testsuite=Unit
+# or
+composer run test
 ```
 
-> The test suite currently has 4 test files. Coverage is minimal — new contributions should add tests for any new functionality.
+There are **31** feature/unit test classes under `tests/` (shops, coupons, blog, FAQ, customer portal, search, site layouts, etc.). Add tests when changing behavior.
 
 ## Project Structure
 
 ```
 app/
-├── Console/
-│   └── Commands/               # Artisan commands
-│       ├── GenerateSitemap.php
-│       ├── CmsPublishScheduled.php
-│       ├── SystemCheckHealth.php
-│       ├── TestSlack*.php      # Slack integration tests
-│       └── ...
-├── Helpers/
-│   └── general.php             # Autoloaded global helpers
+├── Console/Commands/       # Health check, CMS publish, sitemap, Slack tests, …
+├── Helpers/general.php     # Global helpers (autoloaded)
 ├── Http/
 │   ├── Controllers/
-│   │   ├── Admin/              # Admin panel controllers
-│   │   │   ├── DashboardController.php
-│   │   │   ├── AnalyticsController.php
-│   │   │   ├── ShopController.php
-│   │   │   ├── CategoryController.php
-│   │   │   ├── BlogPostController.php
-│   │   │   ├── CmsPageController.php
-│   │   │   ├── CmsTemplateController.php
-│   │   │   ├── CouponController.php
-│   │   │   ├── DiscountController.php
-│   │   │   ├── PopupController.php
-│   │   │   ├── UserController.php
-│   │   │   ├── CustomerController.php
-│   │   │   ├── VendorController.php
-│   │   │   ├── SystemController.php
-│   │   │   ├── RolePermissionController.php
-│   │   │   ├── SystemActivityLogController.php
-│   │   │   ├── AdminProfileController.php
-│   │   │   ├── AdminSessionsController.php
-│   │   │   ├── BugReportController.php
-│   │   │   └── ...
-│   │   ├── Api/
-│   │   │   ├── ClickTrackingController.php
-│   │   │   └── OnboardingController.php
-│   │   ├── Auth/
-│   │   │   ├── AuthController.php
-│   │   │   ├── PasswordResetController.php
-│   │   │   └── RegisterController.php
-│   │   ├── Public/
-│   │   │   ├── PublicController.php
-│   │   │   └── SearchController.php
-│   │   └── CsrfTokenController.php
-│   ├── Middleware/
-│   │   ├── RoleMiddleware.php
-│   │   ├── SetLocale.php
-│   │   ├── TrackUserActivity.php
-│   │   ├── CheckSessionValidity.php
-│   │   ├── CustomAuthenticate.php
-│   │   └── DisableCache.php
-│   └── Requests/               # Form request validation classes
-├── Mail/                       # Mailables (onboarding, verification, etc.)
-├── Models/
-│   ├── User.php
-│   ├── Shop.php
-│   ├── ShopCategory.php
-│   ├── Category.php
-│   ├── BlogPost.php
-│   ├── BlogCategory.php
-│   ├── CmsPage.php
-│   ├── CmsTemplate.php
-│   ├── Coupon.php
-│   ├── Discount.php
-│   ├── Popup.php
-│   ├── Review.php
-│   ├── Tag.php
-│   ├── ActivityLog.php
-│   ├── ClickTracking.php
-│   ├── UserLoginSession.php
-│   ├── SystemSetting.php
-│   ├── SystemLog.php
-│   ├── Region.php / District.php / Area.php
-│   └── ...
-├── Services/
-│   ├── SlackService.php
-│   ├── ActivityLogService.php
-│   ├── ClickTrackingService.php
-│   ├── LoginSessionService.php
-│   ├── BusinessHoursService.php
-│   ├── Admin/                  # Admin-scoped services
-│   └── Public/                 # Public-facing services
+│   │   ├── Admin/          # Panel (shops, CMS, coupons, customers, site pages, …)
+│   │   ├── Api/            # Storefront + Customer/* portal
+│   │   └── Auth/
+│   ├── Middleware/         # Role, locale, session, cache, activity, …
+│   └── Requests/           # 53+ form requests
+├── Models/                 # Shop, SimpleCoupon, Customer, CmsPage, SitePageLayout, …
 ├── Repositories/
-│   └── Admin/                  # Admin repositories with Contracts/
-│       ├── Contracts/          # Repository interfaces
-│       └── ...
-└── Providers/
-    └── AppServiceProvider.php
+│   ├── Admin/
+│   ├── Shop/, Home/, Search/, Blog/, Faq/, Guide/, Promotion/
+│   └── …
+└── Services/               # Admin, ClickTracking, Onboarding, Slack, …
 
 database/
-├── migrations/                 # 58 migration files
-├── seeders/                    # Full seeding pipeline
-│   ├── DatabaseSeeder.php      # Orchestrates all seeders
-│   ├── RolesAndPermissionsSeeder.php
-│   ├── UsersTableSeeder.php
-│   ├── LocationsSeeder.php     # Regions, districts, areas
-│   ├── CategoriesTableSeeder.php
-│   └── ...
-└── factories/                  # Model factories for testing
+├── migrations/             # ~100 files
+└── seeders/                # DatabaseSeeder orchestrates roles, shops, coupons, …
 
 routes/
-├── web.php                     # Entry point, includes sub-files
-├── api.php                     # API + click tracking + onboarding
-├── auth/auth.php               # Auth routes
-├── admin/
-│   ├── index.php               # Admin route registration
-│   ├── analytics.php
-│   ├── api.php                 # Admin JSON API helpers
-│   ├── categories.php
-│   ├── cms.php
-│   ├── onboarding.php
-│   ├── promote.php
-│   ├── shops.php
-│   └── users.php
-├── public/index.php            # Public-facing web routes
-├── frontend/index.php          # Locale-aware frontend routes
-├── customer/index.php          # Customer area (placeholder)
-└── vendor/index.php            # Vendor dashboard routes
+├── web.php                 # CSRF, merchant-info, auth, admin, fallback 404
+├── api.php                 # Storefront + customer + auth API
+├── auth/auth.php
+├── admin/                  # Modular admin route files
+├── customer/index.php      # Placeholder (no routes)
+└── console.php             # Scheduled health + CMS publish
 
-resources/
-├── views/
-│   ├── layouts/app.blade.php
-│   ├── admin/                  # Admin panel Blade views
-│   ├── auth/                   # Login, register views
-│   ├── public/                 # Public-facing views
-│   ├── emails/                 # Email templates
-│   └── components/             # Shared Blade components
-├── js/app.js
-└── css/app.css
+resources/views/
+├── admin/                  # Panel Blade views
+├── auth/                   # Login / register / admin setup
+├── emails/
+└── merchant-submission/
 
 public/
-├── assets/
-│   ├── admin/                  # Prebuilt admin CSS/JS
-│   ├── zenobuilder/            # CMS visual page builder
-│   └── fontawesome/            # Local Font Awesome copy
-├── css/index.css
-├── js/                         # Prebuilt JS (csrf-handler, click-tracking, etc.)
-└── images/
+├── assets/admin/, zenobuilder/, fontawesome/
+└── js/
 
-lang/
-├── en/                         # English translations
-└── tc/                         # Traditional Chinese translations
+doc/                        # Deeper guides (onboarding, click tracking, page builder, Slack)
 ```
 
-## Key Components
+## Scheduled Tasks
 
-### Permission & Role System
-- Spatie Laravel Permission with a `HasPermissions` custom trait
-- `RoleMiddleware` checks both Spatie roles and the `users.role` column as a fallback
-- Admin route group enforces `custom.auth` + `role:super-admin|editor-admin|staff-admin`
-- `RolePermissionController` for runtime permission management in the admin panel
+In `routes/console.php`:
 
-### Repository Pattern
-All admin data access goes through repositories under `app/Repositories/Admin/`. Interfaces are defined in `Contracts/` for testability and swappability.
-
-### Service Layer
-Business logic is separated from controllers via services in `app/Services/`. Admin, frontend, and public areas each have their own service namespaces.
-
-### CMS Builder
-`Zenobuilder` powers the drag-and-drop CMS page builder in the admin panel. Source lives in **`packages/zenobuilder/`** (publishable as a standalone GitHub/npm package); built assets are synced to `public/assets/zenobuilder/`.
-
-```bash
-npm run zenobuilder:prepare   # src → dist
-npm run zenobuilder:sync      # dist → public/assets/zenobuilder
-```
-
-See `packages/zenobuilder/README.md` and `packages/zenobuilder/PUBLISHING.md` for DOM contract and GitHub release steps. Pages and templates are stored in `cms_pages`, `cms_templates`, and their block tables.
-
-### Scheduled Commands
-Registered in `routes/console.php`:
 - `system:check-health` — every 5 minutes
 - `cms:publish-scheduled` — every minute
 
-### Slack Integration
-`SlackService` uses `slack-php/slack-block-kit`. Bug reports, system alerts, and custom notifications can be routed to Slack. Webhook and channel configured via `config/slack.php` and `config/services.php`.
+Cron: `* * * * * cd /path/to/project && php artisan schedule:run`
 
-## Security Features
+## Documentation
 
-- **Laravel Sanctum**: Stateful SPA and bearer token authentication
-- **RBAC**: Granular permission system via Spatie
-- **CSRF Protection**: Web middleware with exceptions for logout routes
-- **Rate Limiting**: Applied to API and form submission routes
-- **Input Validation**: 47+ Form Request classes
-- **SQL Injection Prevention**: Eloquent ORM
-- **XSS Protection**: Blade auto-escaping
-- **File Upload Security**: Type validation and secure storage
-- **Session Validation**: `CheckSessionValidity` middleware appended globally
-- **Cache Headers**: `DisableCache` middleware on admin routes
-- **Audit Logging**: `ActivityLog` + `UserLoginSession` + `SystemLog` for full audit trail
+| File | Topic |
+|------|--------|
+| `doc/DEVELOPER_GUIDE.md` | Architecture and conventions (partially legacy naming) |
+| `doc/ONBOARDING_GUIDE.md` | Onboarding API and UI |
+| `doc/CLICK_TRACKING_DOCUMENTATION.md` | Click tracking |
+| `doc/PAGE_BUILDER_USER_GUIDE.md` | Zenobuilder CMS |
+| `doc/SLACK_INTEGRATION_GUIDE.md` | Slack setup |
+
+## Security Notes
+
+- Sanctum for API; CSRF on stateful web routes
+- Spatie permissions on admin routes
+- Form requests for validation; Eloquent for queries
+- `CheckSessionValidity` on web stack; `DisableCache` on admin
+- Activity logs, login sessions, system logs for auditing
 
 ## Known Caveats
 
-- **`user_vendors` / `vendor_branches` tables**: Referenced in the `User` model (`vendorDetails()`, branch relationships) but **no migrations exist** for these tables in `database/migrations/`. Fresh installs will encounter errors for vendor-specific features unless these tables are created manually or the migrations are added.
-- **No Vite pipeline**: Despite references in `composer.json` scripts and the old README, there is no `vite.config.js`. Frontend assets are prebuilt static files. Do not run `npm run build` expecting compiled output.
-- **Customer routes**: `routes/customer/index.php` is currently a placeholder with no routes defined.
+- **No storefront in `web.php`** — Unmatched paths hit a 404 fallback; the storefront is expected to call `/api/*`.
+- **`routes/admin/marketing.php`** — Defines campaign/discount routes but is **not** included from `routes/admin/index.php`; active promote routes live under `routes/admin/promote.php`.
+- **`user_vendors` table** — `User::vendorDetails()` still queries it; there is no migration in this repo for that table.
+- **`composer run dev`** — References `npm run dev`, which is not defined in `package.json`; run `php artisan serve` and `queue:listen` manually.
+- **Legacy click-tracking names** — Endpoints still reference “course” and “timeslot” in places; shop-centric tracking uses `shop-view` as well.
+- **Zenobuilder source** — Only built assets ship in `public/assets/zenobuilder/`; rebuilding requires an external zenobuilder package if you maintain one.
 
-## Deployment
+## Production Checklist
 
-### Production Checklist
-1. Set `APP_ENV=production` and `APP_DEBUG=false` in `.env`
-2. Configure a production database (MySQL/PostgreSQL recommended)
-3. Run `php artisan config:cache && php artisan route:cache && php artisan view:cache`
-4. Set up a queue worker (Supervisor or similar): `php artisan queue:work`
-5. Configure scheduled tasks in cron: `* * * * * php /path/to/artisan schedule:run`
-6. Set up SSL and point web server to `public/`
-7. Configure Slack webhook for error alerts (optional)
-8. Set up S3 or local disk for file uploads
+1. `APP_ENV=production`, `APP_DEBUG=false`
+2. Use MySQL/PostgreSQL; run migrations (no destructive commands on live DB without backup)
+3. `php artisan config:cache`, `route:cache`, `view:cache`
+4. Queue worker + scheduler cron
+5. Web server document root = `public/`
+6. Rotate default seeded passwords; configure mail, Slack, and storage (S3 optional)
 
-### Performance Tips
-- Enable PHP OPcache
-- Configure Redis for cache and sessions
-- Add a CDN in front of `public/assets/` for static files
-- Use `php artisan optimize` to cache config/routes/views
+## License
 
-## Contributing
-
-1. Fork the repository and create a feature branch
-2. Follow Laravel conventions and the existing service/repository architecture
-3. Write tests for new functionality
-4. Run `vendor/bin/pint` for code formatting
-5. Ensure `php artisan test` passes
-6. Submit a pull request with a clear description
-
-## Support
-
-- **Logs**: `storage/logs/laravel.log`
-- **Debug**: Set `APP_DEBUG=true` in development
-- **API Reference**: Import `collection.json` / `auth_collection.json` into Postman or Insomnia
-- **Health Check**: `GET /up` (Laravel default health endpoint)
-
----
+MIT (see `composer.json`).
