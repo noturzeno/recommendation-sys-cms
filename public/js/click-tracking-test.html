@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Tracking Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></script>
+</head>
+<body class="bg-gray-50 p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-900 mb-8">Click Tracking Test Page</h1>
+        
+        <!-- Test Course Card -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-xl font-semibold mb-4">Test Course Card</h2>
+            <div class="course-card bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1" data-course-id="1">
+                <div class="relative">
+                    <a href="/courses/test-course" class="block">
+                        <img src="/images/default-course.jpg" alt="Test Course" class="w-full h-48 object-cover hover:scale-105 transition-transform duration-300">
+                    </a>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-2 line-clamp-2 course-title">
+                        <a href="/courses/test-course" class="hover:text-blue-500 transition-colors duration-200" data-course-id="1">
+                            Test Course Title
+                        </a>
+                    </h3>
+                    <div class="flex items-center course-price" data-price="99.99">
+                        <span class="text-lg font-bold text-blue-500">$99.99</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Test Timeslot -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-xl font-semibold mb-4">Test Timeslot</h2>
+            <div class="timeslot text-gray-700 p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100" 
+                 data-timeslot-id="1" 
+                 data-course-id="1" 
+                 data-day-of-week="1" 
+                 data-age-group="6-8">
+                09:00 - 10:00 (Monday, Ages 6-8)
+            </div>
+        </div>
+
+        <!-- Test Vendor -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-xl font-semibold mb-4">Test Vendor</h2>
+            <div class="vendor-name text-lg font-bold text-gray-900 cursor-pointer hover:text-primary" data-vendor-id="1">
+                Test Vendor Name
+            </div>
+        </div>
+
+        <!-- Test Filter -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-xl font-semibold mb-4">Test Filter</h2>
+            <select class="w-full px-4 py-3 rounded-lg border border-gray-300" data-filter-type="category">
+                <option value="">All Categories</option>
+                <option value="art">Art</option>
+                <option value="music">Music</option>
+                <option value="sports">Sports</option>
+            </select>
+        </div>
+
+        <!-- Console Output -->
+        <div class="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+            <div id="console-output">Click tracking console output will appear here...</div>
+        </div>
+    </div>
+
+    <!-- Include the click tracking script -->
+    <script src="/js/click-tracking.js"></script>
+    
+    <script>
+        // Override console.log to display in the page
+        const originalLog = console.log;
+        const originalWarn = console.warn;
+        const originalError = console.error;
+        
+        const consoleOutput = document.getElementById('console-output');
+        
+        function addToConsole(message, type = 'log') {
+            const timestamp = new Date().toLocaleTimeString();
+            const color = type === 'error' ? 'text-red-400' : type === 'warn' ? 'text-yellow-400' : 'text-green-400';
+            consoleOutput.innerHTML += `<div class="${color}">[${timestamp}] ${message}</div>`;
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+        
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addToConsole(args.join(' '), 'log');
+        };
+        
+        console.warn = function(...args) {
+            originalWarn.apply(console, args);
+            addToConsole(args.join(' '), 'warn');
+        };
+        
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addToConsole(args.join(' '), 'error');
+        };
+
+        // Test the click tracking
+        console.log('Click tracking test page loaded');
+        console.log('Try clicking on the course card, timeslot, vendor, or filter to test tracking');
+    </script>
+</body>
+</html>

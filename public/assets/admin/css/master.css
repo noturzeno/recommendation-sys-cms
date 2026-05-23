@@ -1,0 +1,918 @@
+:root {
+    --sidebar-width: 288px;
+    --sidebar-collapsed-width: 80px;
+    --header-height: 64px;
+}
+
+.sidebar-transition {
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.content-shift {
+    margin-left: var(--sidebar-width);
+    transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.content-shift.sidebar-collapsed {
+    margin-left: var(--sidebar-collapsed-width);
+}
+
+@media (max-width: 1024px) {
+    .content-shift {
+        margin-left: 0;
+    }
+    
+    .content-shift.sidebar-collapsed {
+        margin-left: 0;
+    }
+}
+
+.sidebar-overlay {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+}
+
+/* Sidebar Toggle Button */
+.sidebar-toggle-btn {
+    top: 70px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 60;
+    will-change: transform, box-shadow;
+}
+
+.sidebar-toggle-btn:hover {
+    transform: scale(1.05);
+}
+
+.sidebar-toggle-btn.collapsed {
+    left: 84px !important;
+}
+
+.sidebar-toggle-icon {
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-toggle-icon.rotated {
+    transform: rotate(180deg);
+}
+
+/* Sidebar States */
+#admin-sidebar {
+    width: var(--sidebar-width);
+    transition: transform 0.3s ease-in-out;
+}
+
+#admin-sidebar.sidebar-collapsed {
+    width: var(--sidebar-collapsed-width);
+    box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.04), 0px 0.8px 2.9px rgba(0, 0, 0, 0.02);
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-text {
+    opacity: 0;
+    visibility: hidden;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-brand-text {
+    opacity: 0;
+    visibility: hidden;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+#admin-sidebar.sidebar-collapsed .submenu {
+    display: none;
+}
+
+#admin-sidebar.sidebar-collapsed .submenu-icon {
+    opacity: 0;
+    visibility: hidden;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-link {
+    justify-content: center;
+    padding: 0.75rem;
+    margin: 0.25rem 0;
+    border-radius: 0.75rem;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-direction: column;
+    align-items: center;
+    will-change: transform, background-color, box-shadow;
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-link .sidebar-icon {
+    margin: 0;
+    margin-bottom: 0.25rem;
+}
+
+#admin-sidebar.sidebar-collapsed .submenu-toggle {
+    justify-content: center;
+    padding: 0.75rem;
+    margin: 0.25rem 0;
+    border-radius: 0.75rem;
+    position: relative;
+    transition: all 0.3s ease-in-out;
+    flex-direction: column;
+    align-items: center;
+}
+
+#admin-sidebar.sidebar-collapsed .submenu-toggle .sidebar-icon {
+    margin: 0;
+    margin-bottom: 0.25rem;
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-link:hover {
+    background: rgba(0, 0, 0, 0.05);
+    transform: scale(1.05);
+    box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.04), 0px 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-link.active {
+    background: #f2f9ff;
+    color: rgba(0, 0, 0, 0.95);
+    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.01), 0px 3px 7px rgba(0, 0, 0, 0.02);
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-icon {
+    margin-right: 0;
+    font-size: 1.25rem;
+    transition: all 0.3s ease-in-out;
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-link:hover .sidebar-icon {
+    transform: scale(1.1);
+}
+
+#admin-sidebar.sidebar-collapsed .submenu-toggle {
+    justify-content: center;
+    padding: 0.75rem;
+    margin: 0.25rem 0;
+    border-radius: 0.75rem;
+}
+
+#admin-sidebar.sidebar-collapsed .submenu-toggle .submenu-icon {
+    display: none;
+}
+
+/* Enhanced Tooltip for collapsed sidebar */
+.sidebar-tooltip {
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-left: 0.75rem;
+    background: #31302e;
+    color: #ffffff;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease-in-out;
+    z-index: 70;
+    pointer-events: none;
+    box-shadow: 0px 14px 28px rgba(0, 0, 0, 0.04), 0px 7px 15px rgba(0, 0, 0, 0.02), 0px 3px 7px rgba(0, 0, 0, 0.02), 0px 1px 3px rgba(0, 0, 0, 0.01);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-tooltip::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-right: 6px solid #31302e;
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-link:hover .sidebar-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(5px);
+}
+
+#admin-sidebar.sidebar-collapsed .submenu-toggle:hover .sidebar-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(5px);
+}
+
+/* Custom scrollbar for sidebar */
+.sidebar-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.12);
+    border-radius: 2px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* Enhanced Submenu animations */
+.submenu {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    transform-origin: top;
+    will-change: transform, opacity, max-height;
+}
+
+.submenu.hidden {
+    max-height: 0;
+    opacity: 0;
+    transform: scaleY(0);
+    margin-top: -8px;
+    margin-bottom: -8px;
+}
+
+.submenu:not(.hidden) {
+    max-height: 500px;
+    opacity: 1;
+    transform: scaleY(1);
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* Enhanced submenu icon transitions */
+.submenu-icon {
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+
+/* Smooth submenu item animations */
+.submenu .sidebar-link {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateY(0);
+}
+
+.submenu.hidden .sidebar-link {
+    transform: translateY(-10px);
+    opacity: 0;
+}
+
+.submenu:not(.hidden) .sidebar-link {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 1024px) {
+    .sidebar-toggle-btn {
+        display: block !important;
+    }
+    
+    #desktop-sidebar-toggle {
+        display: none !important;
+    }
+    
+    #admin-sidebar.sidebar-collapsed {
+        width: var(--sidebar-width);
+        transform: translateX(-100%);
+    }
+}
+
+/* Animation for smooth transitions */
+.sidebar-expanded .sidebar-text,
+.sidebar-expanded .sidebar-brand-text {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.3s ease-in-out 0.1s, visibility 0.3s ease-in-out 0.1s;
+}
+
+/* Enhanced collapsed sidebar styling */
+#admin-sidebar.sidebar-collapsed {
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-brand {
+    justify-content: center;
+    padding: 1rem 0.5rem;
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-brand .w-10 {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+}
+
+#admin-sidebar.sidebar-collapsed nav {
+    padding: 1rem 0.5rem;
+}
+
+#admin-sidebar.sidebar-collapsed .space-y-2 > * + * {
+    margin-top: 0.5rem;
+}
+
+#admin-sidebar.sidebar-collapsed .space-y-1 > * + * {
+    margin-top: 0.25rem;
+}
+
+/* Enhanced Active State for Collapsed Sidebar */
+#admin-sidebar.sidebar-collapsed .sidebar-link.active {
+    background: #f2f9ff !important;
+    color: rgba(0, 0, 0, 0.95) !important;
+    box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.04), 0px 1px 3px rgba(0, 0, 0, 0.01);
+    transform: scale(1.05);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Remove decorative left bar in collapsed active state to avoid visual artifacts */
+#admin-sidebar.sidebar-collapsed .sidebar-link.active::before {
+    content: none;
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-link.active i {
+    color: #0075de !important;
+    filter: none;
+}
+
+/* Enhanced Hover Effects for Collapsed Sidebar */
+#admin-sidebar.sidebar-collapsed .sidebar-link:not(.active):hover {
+    background: rgba(0, 0, 0, 0.05);
+    transform: scale(1.08);
+    box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+#admin-sidebar.sidebar-collapsed .submenu-toggle:not(.active):hover {
+    background: rgba(0, 0, 0, 0.05);
+    transform: scale(1.08);
+    box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Enhanced Notification Badges in Collapsed State */
+#admin-sidebar.sidebar-collapsed .sidebar-beta-badge,
+#admin-sidebar.sidebar-collapsed .bg-green-100 {
+    position: absolute;
+    top: 0.125rem;
+    right: 0.125rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    font-size: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    animation: pulse 2s infinite;
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-beta-badge {
+    background-color: #097fe8 !important;
+}
+
+#admin-sidebar.sidebar-collapsed .bg-green-100 {
+    background-color: #22c55e !important;
+}
+
+/* Pulse animation for notification badges */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+/* Enhanced Tooltip Styling for Collapsed Sidebar */
+#admin-sidebar.sidebar-collapsed .sidebar-tooltip {
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%) translateX(10px);
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease-in-out;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-tooltip::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-right: 4px solid rgba(0, 0, 0, 0.9);
+}
+
+/* Enhanced Submenu Toggle Active State */
+#admin-sidebar.sidebar-collapsed .submenu-toggle.active {
+    background: #f2f9ff !important;
+    color: rgba(0, 0, 0, 0.95) !important;
+    box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.04), 0px 1px 3px rgba(0, 0, 0, 0.01);
+    transform: scale(1.05);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Remove decorative left bar for submenu active in collapsed state */
+#admin-sidebar.sidebar-collapsed .submenu-toggle.active::before {
+    content: none;
+}
+
+#admin-sidebar.sidebar-collapsed .submenu-toggle.active .sidebar-icon,
+#admin-sidebar.sidebar-collapsed .submenu-toggle.active i {
+    color: #0075de !important;
+}
+
+/* Enhanced Icon Styling for Collapsed State */
+#admin-sidebar.sidebar-collapsed .sidebar-icon {
+    transition: all 0.3s ease-in-out;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-link:not(.active):hover .sidebar-icon {
+    transform: scale(1.1);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-link.active .sidebar-icon {
+    transform: scale(1.1);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Enhanced Brand Logo in Collapsed State */
+#admin-sidebar.sidebar-collapsed .sidebar-brand {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Remove underline under brand in collapsed state */
+#admin-sidebar.sidebar-collapsed .sidebar-brand::after {
+    content: none;
+}
+
+/* Hide brand icon when sidebar is collapsed */
+#admin-sidebar.sidebar-collapsed .sidebar-brand-icon {
+    opacity: 0;
+    visibility: hidden;
+    width: 0;
+    height: 0;
+    margin: 0;
+    overflow: hidden;
+    transform: scale(0.9);
+    transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+/* Enhanced Spacing and Layout for Collapsed State */
+#admin-sidebar.sidebar-collapsed .space-y-2 > * + * {
+    margin-top: 0.75rem;
+}
+
+#admin-sidebar.sidebar-collapsed .space-y-1 > * + * {
+    margin-top: 0.5rem;
+}
+
+/* Enhanced Border and Shadow for Collapsed Sidebar */
+#admin-sidebar.sidebar-collapsed {
+    border-right: 2px solid rgba(59, 130, 246, 0.1);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+}
+
+/* No iOS/Android tap flash on nav */
+#admin-sidebar nav .sidebar-link,
+#admin-sidebar nav .submenu-toggle {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Onboarding tour adds .onboarding-highlight (2px blue border + pulse). Keep it off sidebar chrome — avoids “stuck” boxes after refresh / skipped steps; tooltip + overlay still work. */
+#admin-sidebar .onboarding-highlight,
+#admin-sidebar .onboarding-highlight.onboarding-pulse {
+    border: none !important;
+    box-shadow: none !important;
+    animation: none !important;
+}
+
+/* Sidebar nav: no focus / active outline (Tailwind + our previous :focus-visible rule still drew on click in some browsers) */
+#admin-sidebar nav .sidebar-link:focus,
+#admin-sidebar nav .sidebar-link:focus-visible,
+#admin-sidebar nav .sidebar-link:active,
+#admin-sidebar nav .submenu-toggle:focus,
+#admin-sidebar nav .submenu-toggle:focus-visible,
+#admin-sidebar nav .submenu-toggle:active {
+    outline: none !important;
+    outline-offset: 0 !important;
+    box-shadow: none !important;
+    --tw-ring-width: 0 !important;
+    --tw-ring-offset-width: 0 !important;
+    --tw-ring-offset-shadow: 0 0 #0000 !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-link:focus,
+#admin-sidebar.sidebar-collapsed .sidebar-link:focus-visible,
+#admin-sidebar.sidebar-collapsed .sidebar-link:active,
+#admin-sidebar.sidebar-collapsed .submenu-toggle:focus,
+#admin-sidebar.sidebar-collapsed .submenu-toggle:focus-visible,
+#admin-sidebar.sidebar-collapsed .submenu-toggle:active {
+    outline: none !important;
+    outline-offset: 0 !important;
+    box-shadow: none !important;
+}
+
+.collapsed-submenu .sidebar-link:focus,
+.collapsed-submenu .sidebar-link:focus-visible,
+.collapsed-submenu .sidebar-link:active {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+nav .text-sm  {
+    margin-right: 5px;
+}
+
+/* Collapsed Submenu Popup Styles */
+.collapsed-submenu {
+    animation: slideInFromLeft 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, opacity;
+}
+
+.collapsed-submenu .sidebar-link {
+    display: flex !important;
+    align-items: center;
+    padding: 8px 16px !important;
+    margin: 2px 8px !important;
+    border-radius: 6px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    text-decoration: none !important;
+    color: #615d59 !important;
+    will-change: transform, background-color;
+}
+
+.collapsed-submenu .sidebar-link:hover {
+    background-color: rgba(0, 0, 0, 0.05) !important;
+    transform: translateX(2px) !important;
+}
+
+.collapsed-submenu .sidebar-link.active {
+    background-color: #f2f9ff !important;
+    color: rgba(0, 0, 0, 0.95) !important;
+    font-weight: 600 !important;
+}
+
+.collapsed-submenu .sidebar-link.active .sidebar-icon {
+    color: #0075de !important;
+}
+
+.collapsed-submenu .sidebar-icon {
+    margin-right: 8px !important;
+    font-size: 14px !important;
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Contact Support Section Styles */
+#admin-sidebar.sidebar-collapsed .sidebar-expanded-content {
+    display: none;
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-collapsed-content {
+    display: block;
+}
+
+#admin-sidebar:not(.sidebar-collapsed) .sidebar-expanded-content {
+    display: block;
+}
+
+#admin-sidebar:not(.sidebar-collapsed) .sidebar-collapsed-content {
+    display: none;
+}
+
+/* Contact Support Collapsed State Styling */
+#admin-sidebar.sidebar-collapsed .sidebar-collapsed-content .sidebar-link {
+    background: #0075de;
+    color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.04), 0px 1px 3px rgba(0, 0, 0, 0.01);
+    transition: all 0.3s ease-in-out;
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-collapsed-content .sidebar-link:hover {
+    background: #005bab;
+    transform: scale(1.05);
+    box-shadow: 0px 7px 15px rgba(0, 0, 0, 0.02), 0px 14px 28px rgba(0, 0, 0, 0.04);
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-collapsed-content .sidebar-link .sidebar-icon {
+    color: white;
+    font-size: 1.25rem;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-collapsed-content .sidebar-link:hover .sidebar-icon {
+    transform: scale(1.1);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Contact Support Tooltip for Collapsed State */
+#admin-sidebar.sidebar-collapsed .sidebar-collapsed-content .sidebar-tooltip {
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#admin-sidebar.sidebar-collapsed .sidebar-collapsed-content .sidebar-tooltip::before {
+    border-right-color: rgba(0, 0, 0, 0.9);
+}
+
+/*
+ * Admin panel cards: square corners (comfortable / sharp panels).
+ * Scoped to #main-content so sidebar tooltips & circles stay rounded.
+ * Does not target .rounded-full / .rounded-md / small control radii.
+ */
+#main-content .rounded-xl,
+#main-content .rounded-2xl,
+#main-content .rounded-lg {
+    border-radius: 0 !important;
+}
+
+#main-content .rounded-\[12px\],
+#main-content .rounded-\[16px\] {
+    border-radius: 0 !important;
+}
+
+/* Admin System views — DESIGN.md (cards & section headers) */
+.admin-system-card {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 0;
+    box-shadow:
+        0px 4px 18px rgba(0, 0, 0, 0.04),
+        0px 2.025px 7.84688px rgba(0, 0, 0, 0.027),
+        0px 0.8px 2.925px rgba(0, 0, 0, 0.02),
+        0px 0.175px 1.04062px rgba(0, 0, 0, 0.01);
+}
+
+.admin-system-card-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    background: #fafafa;
+}
+
+.admin-filter-tab.is-active {
+    color: rgba(0, 0, 0, 0.95);
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.01);
+}
+
+.admin-filter-tab:not(.is-active) {
+    color: #615d59;
+    background: transparent;
+    border: 1px solid transparent;
+}
+
+/* System Information — underline tabs */
+.admin-info-tab {
+    padding: 1rem 0.25rem;
+    border-bottom: 2px solid transparent;
+    font-weight: 500;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    transition: color 0.2s ease, border-color 0.2s ease;
+    color: #615d59;
+    background: transparent;
+}
+
+.admin-info-tab:hover {
+    color: rgba(0, 0, 0, 0.95);
+    border-bottom-color: rgba(0, 0, 0, 0.12);
+}
+
+.admin-info-tab.is-active {
+    color: #0075de;
+    border-bottom-color: #0075de;
+}
+
+/* System admin modals — DESIGN.md (panel = card chrome, no loud gradient headers) */
+.admin-system-modal-panel {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+/*
+ * All admin modals — unified scrim (warm dark + blur).
+ * Pair with: inner flex min-h-full items-center justify-center p-4 + .admin-system-card
+ */
+.admin-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    overflow-y: auto;
+    background: rgba(49, 48, 46, 0.4);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+/* Admin account pages (profile, preferences, activity) — DESIGN.md */
+.admin-account-page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: rgba(0, 0, 0, 0.95);
+    line-height: 1.2;
+}
+
+.admin-account-page-sub {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #615d59;
+    margin-top: 0.35rem;
+    max-width: 42rem;
+}
+
+.admin-account-section-head {
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    background: #fafafa;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: rgba(0, 0, 0, 0.95);
+    letter-spacing: -0.015em;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.admin-account-section-head .admin-account-section-icon {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: #0075de;
+    font-size: 0.875rem;
+}
+
+.admin-account-activity-row {
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    transition: background-color 0.15s ease;
+}
+
+.admin-account-activity-row:last-child {
+    border-bottom: none;
+}
+
+.admin-account-activity-row:hover {
+    background: #f6f5f4;
+}
+
+.admin-account-stat-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #615d59;
+}
+
+.admin-account-filter-panel .admin-account-filter-toggle {
+    padding: 0.75rem 1.25rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fafafa;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    transition: background-color 0.15s ease;
+}
+
+.admin-account-filter-panel .admin-account-filter-toggle:hover {
+    background: #f6f5f4;
+}
+
+.admin-account-filter-panel .admin-account-filter-body {
+    padding: 1rem 1.25rem;
+    display: none;
+}
+
+.admin-account-filter-panel.expanded .admin-account-filter-body {
+    display: block;
+}
+
+/* Customer account status pills (list + detail) — not Tailwind-dependent */
+.admin-account-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 9999px;
+    padding: 0.25rem 0.65rem;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.0125em;
+    line-height: 1.25;
+    border: 1px solid transparent;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    white-space: nowrap;
+}
+
+.admin-account-status-pill__icon {
+    font-size: 10px;
+    opacity: 0.92;
+}
+
+.admin-account-status-pill--blacklisted {
+    background: #fef2f2;
+    color: #991b1b;
+    border-color: rgba(220, 38, 38, 0.28);
+}
+
+.admin-account-status-pill--active {
+    background: #ecfdf5;
+    color: #065f46;
+    border-color: rgba(16, 185, 129, 0.35);
+}
+
+.admin-account-status-pill--pending {
+    background: #fffbeb;
+    color: #92400e;
+    border-color: rgba(245, 158, 11, 0.35);
+}
+
+.admin-account-status-pill--invited {
+    background: #f2f9ff;
+    color: #097fe8;
+    border-color: rgba(0, 117, 222, 0.35);
+}
+
+.admin-account-status-pill--inactive {
+    background: #f5f5f4;
+    color: #44403c;
+    border-color: rgba(68, 64, 60, 0.2);
+}
+
+.admin-account-status-pill--suspended {
+    background: #fef2f2;
+    color: #991b1b;
+    border-color: rgba(220, 38, 38, 0.25);
+}
+
+.admin-account-status-pill--expired {
+    background: #fff7ed;
+    color: #9a3412;
+    border-color: rgba(234, 88, 12, 0.3);
+}
+
+.admin-account-status-pill--default {
+    background: #f5f5f4;
+    color: #44403c;
+    border-color: rgba(68, 64, 60, 0.2);
+}

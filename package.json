@@ -1,0 +1,14 @@
+{
+    "$schema": "https://json.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "optimize": "php artisan optimize",
+        "zenobuilder:prepare": "npm run prepare --prefix packages/zenobuilder",
+        "zenobuilder:sync": "npm run sync:app --prefix packages/zenobuilder"
+    },
+    "devDependencies": {
+        "axios": "^1.11.0",
+        "concurrently": "^9.0.1"
+    }
+}

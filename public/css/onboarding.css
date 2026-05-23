@@ -1,0 +1,523 @@
+/**
+ * In-App Guidance System Styles
+ * Tailwind CSS compatible styles for onboarding components
+ */
+
+/* Base onboarding styles */
+.onboarding-trigger {
+    position: relative;
+}
+
+/* Overlay */
+.onboarding-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 9998;
+    backdrop-filter: blur(0px);
+    animation: onboarding-fade-in 0.3s ease-out;
+}
+
+@keyframes onboarding-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Modal Styles */
+.onboarding-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    max-width: 500px;
+    width: 90%;
+    animation: onboarding-modal-in 0.3s ease-out;
+}
+
+@keyframes onboarding-modal-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.onboarding-modal-content {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.onboarding-modal-header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.onboarding-modal-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+}
+
+.onboarding-modal-body {
+    padding: 20px 24px;
+}
+
+.onboarding-modal-description {
+    color: #6b7280;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.onboarding-modal-footer {
+    padding: 16px 24px 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+/* Tooltip Styles */
+.onboarding-tooltip {
+    position: fixed;
+    z-index: 10001;
+    max-width: 320px;
+    animation: onboarding-tooltip-in 0.3s ease-out;
+}
+
+@keyframes onboarding-tooltip-in {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.onboarding-tooltip-content {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+.onboarding-tooltip-header {
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.onboarding-tooltip-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+}
+
+.onboarding-tooltip-body {
+    padding: 16px 20px;
+}
+
+.onboarding-tooltip-description {
+    color: #6b7280;
+    line-height: 1.5;
+    margin: 0;
+    font-size: 0.875rem;
+}
+
+.onboarding-tooltip-footer {
+    padding: 12px 20px 16px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* Tooltip Arrows */
+.onboarding-tooltip-arrow {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border: 8px solid transparent;
+}
+
+.onboarding-tooltip-top .onboarding-tooltip-arrow {
+    bottom: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-top-color: white;
+}
+
+.onboarding-tooltip-bottom .onboarding-tooltip-arrow {
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-bottom-color: white;
+}
+
+.onboarding-tooltip-left .onboarding-tooltip-arrow {
+    right: -16px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-left-color: white;
+}
+
+.onboarding-tooltip-right .onboarding-tooltip-arrow {
+    left: -16px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-right-color: white;
+}
+
+/* Button Styles */
+.onboarding-btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.onboarding-btn:focus {
+    outline: none;
+    ring: 2px;
+    ring-offset: 2px;
+}
+
+.onboarding-btn-primary {
+    background: #3b82f6;
+    color: white;
+    ring-color: #3b82f6;
+}
+
+.onboarding-btn-primary:hover {
+    background: #2563eb;
+}
+
+.onboarding-btn-primary:focus {
+    ring-color: #3b82f6;
+}
+
+.onboarding-btn-secondary {
+    background: #f3f4f6;
+    color: #374151;
+    ring-color: #f3f4f6;
+}
+
+.onboarding-btn-secondary:hover {
+    background: #e5e7eb;
+}
+
+.onboarding-btn-secondary:focus {
+    ring-color: #f3f4f6;
+}
+
+.onboarding-close-btn {
+    background: none;
+    border: none;
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+}
+
+.onboarding-close-btn:hover {
+    color: #6b7280;
+    background: #f3f4f6;
+}
+
+.onboarding-close-btn:focus {
+    outline: none;
+    ring: 2px;
+    ring-color: #9ca3af;
+}
+
+/* Highlighting Styles */
+.onboarding-highlight {
+    position: relative;
+    z-index: 10002;
+    border: 2px solid #3b82f6 !important;
+    border-radius: 4px !important;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1) !important;
+    transition: all 0.3s ease;
+}
+
+.onboarding-pulse {
+    animation: onboarding-pulse 2s infinite;
+}
+
+@keyframes onboarding-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.2);
+    }
+}
+
+.onboarding-interactive {
+    cursor: pointer !important;
+    transition: all 0.2s ease;
+}
+
+.onboarding-interactive:hover {
+    transform: scale(1.02);
+}
+
+/* Progress Indicator */
+.onboarding-progress {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    z-index: 10001;
+    font-size: 0.875rem;
+    color: #6b7280;
+    animation: onboarding-slide-in 0.3s ease-out;
+}
+
+@keyframes onboarding-slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Coachmark Styles */
+.onboarding-coachmark {
+    position: relative;
+}
+
+.onboarding-coachmark::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border: 2px solid #3b82f6;
+    border-radius: 8px;
+    animation: onboarding-coachmark-pulse 2s infinite;
+    pointer-events: none;
+}
+
+@keyframes onboarding-coachmark-pulse {
+    0%, 100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+/* Walkthrough Styles */
+.onboarding-walkthrough {
+    position: relative;
+}
+
+.onboarding-walkthrough-step {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 9997;
+    pointer-events: none;
+}
+
+.onboarding-walkthrough-step.active {
+    pointer-events: all;
+}
+
+.onboarding-walkthrough-spotlight {
+    position: absolute;
+    border: 2px solid #3b82f6;
+    border-radius: 8px;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+    background: transparent;
+    animation: onboarding-spotlight-pulse 2s infinite;
+}
+
+@keyframes onboarding-spotlight-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 0 8px rgba(59, 130, 246, 0.5);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+    .onboarding-modal {
+        width: 95%;
+        margin: 20px;
+        max-width: none;
+    }
+    
+    .onboarding-tooltip {
+        max-width: 280px;
+    }
+    
+    .onboarding-modal-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .onboarding-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .onboarding-progress {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .onboarding-modal {
+        width: 100%;
+        margin: 0;
+        border-radius: 0;
+    }
+    
+    .onboarding-tooltip {
+        max-width: 250px;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .onboarding-modal-content,
+    .onboarding-tooltip-content {
+        background: #1f2937;
+        color: #f9fafb;
+    }
+    
+    .onboarding-modal-title,
+    .onboarding-tooltip-title {
+        color: #f9fafb;
+    }
+    
+    .onboarding-modal-description,
+    .onboarding-tooltip-description {
+        color: #d1d5db;
+    }
+    
+    .onboarding-modal-header,
+    .onboarding-tooltip-header {
+        border-bottom-color: #374151;
+    }
+    
+    .onboarding-btn-secondary {
+        background: #374151;
+        color: #d1d5db;
+    }
+    
+    .onboarding-btn-secondary:hover {
+        background: #4b5563;
+    }
+    
+    .onboarding-close-btn {
+        color: #9ca3af;
+    }
+    
+    .onboarding-close-btn:hover {
+        color: #d1d5db;
+        background: #374151;
+    }
+    
+    .onboarding-progress {
+        background: #1f2937;
+        color: #d1d5db;
+    }
+}
+
+/* Accessibility improvements */
+.onboarding-trigger:focus-within {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+.onboarding-btn:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .onboarding-highlight {
+        border-color: #000 !important;
+        box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.3) !important;
+    }
+    
+    .onboarding-btn-primary {
+        background: #000;
+        color: #fff;
+    }
+    
+    .onboarding-btn-secondary {
+        background: #fff;
+        color: #000;
+        border: 1px solid #000;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .onboarding-pulse,
+    .onboarding-coachmark::before,
+    .onboarding-spotlight-pulse {
+        animation: none;
+    }
+    
+    .onboarding-modal,
+    .onboarding-tooltip,
+    .onboarding-overlay,
+    .onboarding-progress {
+        animation: none;
+    }
+    
+    .onboarding-interactive:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,256 @@
+:root {
+    --primary-orange: #f97316;
+    --primary-orange-dark: #ea580c;
+    --primary-orange-light: #fb923c;
+}
+
+.text-primary-orange {
+    color: var(--primary-orange);
+}
+
+.bg-primary-orange {
+    background-color: var(--primary-orange);
+}
+
+.border-primary-orange {
+    border-color: var(--primary-orange);
+}
+
+.hover\:bg-primary-orange:hover {
+    background-color: var(--primary-orange);
+}
+
+.hover\:text-primary-orange:hover {
+    color: var(--primary-orange);
+}
+
+.focus\:ring-primary-orange:focus {
+    --tw-ring-color: var(--primary-orange);
+}
+
+/* Line clamp utilities */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Custom dropdown styles */
+.custom-dropdown {
+    position: relative;
+}
+
+.custom-dropdown-content {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    z-index: 50;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.custom-dropdown-item {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease-in-out;
+}
+
+.custom-dropdown-item:hover {
+    background-color: #fef3e2;
+    color: var(--primary-orange);
+}
+
+.custom-dropdown-item.selected {
+    background-color: var(--primary-orange);
+    color: white;
+}
+
+/* Header specific styles */
+.header-dropdown {
+    transform: translateY(-10px);
+    transition: all 0.2s ease-in-out;
+}
+
+.group:hover .header-dropdown {
+    transform: translateY(0);
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for dropdown menus */
+.custom-dropdown-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-dropdown-content::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+}
+
+.custom-dropdown-content::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.custom-dropdown-content::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Mobile menu animation */
+#mobileMenu {
+    transition: all 0.3s ease-in-out;
+    max-height: 0;
+    overflow: hidden;
+}
+
+#mobileMenu:not(.hidden) {
+    max-height: 500px;
+}
+
+/* Back to top button animation */
+#backToTop {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Footer newsletter input focus styles */
+.footer-newsletter input:focus {
+    outline: none;
+    ring: 2px;
+    ring-color: var(--primary-orange);
+    border-color: transparent;
+}
+
+/* Responsive text sizing */
+@media (max-width: 640px) {
+    .hero-title {
+        font-size: 2.25rem;
+        line-height: 2.5rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1.125rem;
+        line-height: 1.75rem;
+    }
+}
+
+/* Loading states */
+.loading-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Course card hover effects */
+.course-card {
+    transition: all 0.3s ease-in-out;
+}
+
+.course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Search form enhancements */
+.search-input:focus {
+    outline: none;
+    ring: 2px;
+    ring-color: var(--primary-orange);
+    border-color: transparent;
+}
+
+/* Button hover effects */
+.btn-primary {
+    background-color: var(--primary-orange);
+    color: white;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-orange-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-orange);
+    border: 2px solid var(--primary-orange);
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-orange);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Navigation active states */
+.nav-link-active {
+    color: var(--primary-orange);
+    border-bottom: 2px solid var(--primary-orange);
+    padding-bottom: 4px;
+}
+
+/* Social media icons hover effects */
+.social-icon {
+    transition: all 0.3s ease-in-out;
+}
+
+.social-icon:hover {
+    transform: translateY(-2px) scale(1.1);
+}
+
+/* Form validation styles */
+.form-error {
+    border-color: #ef4444;
+    background-color: #fef2f2;
+}
+
+.form-success {
+    border-color: #d68a05;
+    background-color: #f0fdf4;
+}
+
+/* Accessibility improvements */
+.focus-visible:focus {
+    outline: 2px solid var(--primary-orange);
+    outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    body {
+        background: white !important;
+        color: black !important;
+    }
+}
+

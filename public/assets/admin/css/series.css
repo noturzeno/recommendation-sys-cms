@@ -1,0 +1,198 @@
+/* Series module styles */
+
+.multi-select-container { position: relative; }
+
+/* Trigger (select box) */
+.multi-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e5e7eb; /* gray-200 */
+  border-radius: 0.5rem; /* 8px */
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.multi-select-trigger:focus,
+.multi-select-trigger:focus-visible {
+  outline: none;
+  border-color: #3b82f6; /* blue-500 */
+  box-shadow: 0 0 0 3px rgba(59,130,246,.25);
+}
+
+.multi-select-placeholder { color: #6b7280; /* gray-500 */ }
+.multi-select-values { color: #111827; /* gray-900 */ }
+
+/* Arrow icon spacing if present */
+.multi-select-arrow { margin-left: 8px; color: #9ca3af; }
+
+/* Open state highlights trigger */
+.multi-select-container.open .multi-select-trigger {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59,130,246,.25);
+}
+
+.multi-select-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e5e7eb; /* gray-200 */
+  border-radius: 0.5rem; /* 8px */
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  padding: 10px;
+  z-index: 1000 !important;
+  margin-top: 4px;
+  visibility: visible;
+  opacity: 1;
+}
+
+.multi-select-options {
+  max-height: 200px;
+  overflow-y: auto;
+  display: block;
+}
+
+.multi-select-option {
+  display: flex !important;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.multi-select-dropdown .multi-select-option {
+  display: flex !important;
+}
+
+.multi-select-option:hover { background: #f3f4f6; /* gray-100 */ }
+
+.multi-select-option-checkbox {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #d1d5db;
+  border-radius: 0.25rem;
+  position: relative;
+  transition: all 0.15s ease-in-out;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.multi-select-option.selected .multi-select-option-checkbox {
+  background-color: #FDA203;
+  border-color: #FDA203;
+}
+
+.multi-select-option.selected .multi-select-option-checkbox::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.multi-select-search { margin-bottom: 8px; }
+.multi-select-search input {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.multi-select-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.multi-select-actions .multi-select-clear {
+  background: none;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  font-size: 0.875rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  transition: background-color 0.15s ease-in-out;
+  font-weight: 500;
+}
+
+.multi-select-actions .multi-select-clear:hover {
+  background-color: #fef2f2;
+  color: #dc2626;
+}
+
+.multi-select-actions .multi-select-clear.btn-secondary {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  color: #374151;
+  transition: all 0.2s ease-in-out;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.multi-select-actions .multi-select-clear.btn-secondary:hover {
+  background: #f9f9f9;
+  border-color: #9ca3af;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* open state */
+.multi-select-container.open .multi-select-dropdown,
+.multi-select-dropdown[style*="display: block"],
+.multi-select-dropdown[style*="display:block"] {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Button Styles */
+.btn-secondary {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    color: #374151;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-secondary:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary.hover\:bg-red-50:hover {
+    background-color: #fef2f2;
+}
+
+.btn-secondary.hover\:border-red-300:hover {
+    border-color: #fca5a5;
+}
+
+.btn-secondary.hover\:text-red-700:hover {
+    color: #b91c1c;
+}
+
+
