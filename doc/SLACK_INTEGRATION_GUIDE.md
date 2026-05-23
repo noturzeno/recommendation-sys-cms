@@ -172,7 +172,7 @@ After installation, you should see:
 
 1. In the **"OAuth & Permissions"** page, find the **"Bot User OAuth Token"**
 2. Click **"Copy"** to copy the token
-3. The token should start with `xoxb-` (e.g., `xoxb-your-bot-token-here`)
+3. The token should start with `xoxb-` (paste the value from Slack; never use a real token in docs or git)
 
 #### 4.2 Token Security
 
@@ -386,7 +386,7 @@ php artisan slack:test
 ```bash
 # Check token format
 echo $SLACK_BOT_TOKEN | head -c 10
-# Should show: xoxb- (first 10 chars)
+# Should show: xoxb- (first 10 chars of your token)
 ```
 
 #### 2. "Channel not found" Error
