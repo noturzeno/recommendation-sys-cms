@@ -58,7 +58,7 @@
 
         <div class="bg-white rounded-xl border border-black/10 p-6 shadow-[0px_4px_18px_rgba(0,0,0,0.04)]">
             <h2 class="text-lg font-semibold text-[rgba(0,0,0,0.95)] mb-1">Hero banner</h2>
-            <p class="text-sm text-[#615d59] mb-4">Figma: xBirds 專屬攻略 page hero. Alt text is shown as the page title on the storefront.</p>
+            <p class="text-sm text-[#615d59] mb-4">Guide page hero. Alt text is shown as the page title on the storefront.</p>
             @include('admin.page.partials.responsive-top-banner', [
                 'layout' => $layout,
                 'bannerUrls' => $bannerUrls,
@@ -71,7 +71,7 @@
                 <label for="top_banner_alt_text" class="block text-sm font-medium text-[#615d59] mb-1">Hero title (alt text)</label>
                 <input type="text" id="top_banner_alt_text" name="top_banner_alt_text" maxlength="512"
                     value="{{ old('top_banner_alt_text', $layout->top_banner_alt_text) }}"
-                    placeholder="xBirds 專屬攻略"
+                    placeholder="專屬攻略"
                     class="w-full rounded-lg border border-black/10 px-3 py-2 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#097fe8]">
             </div>
         </div>

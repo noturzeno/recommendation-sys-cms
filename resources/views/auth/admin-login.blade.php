@@ -140,7 +140,7 @@
 
                 <!-- Header -->
                 <div class="mb-8">
-                    <h1 class="text-[1.625rem] sm:text-[1.75rem] font-bold tracking-[-0.025em] text-[rgba(0,0,0,0.95)] mb-2 leading-tight"> {{ config('app.name', 'xBird') }} Administrator Login</h1>
+                    <h1 class="text-[1.625rem] sm:text-[1.75rem] font-bold tracking-[-0.025em] text-[rgba(0,0,0,0.95)] mb-2 leading-tight"> {{ config('app.name', 'Laravel') }} Administrator Login</h1>
                     <p class="text-[0.9375rem] text-[#615d59] leading-relaxed">Please enter your credentials to continue.</p>
                 </div>
 

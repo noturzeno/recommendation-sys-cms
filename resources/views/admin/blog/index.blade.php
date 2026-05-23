@@ -9,7 +9,7 @@
         <div class="flex justify-between items-center flex-wrap gap-4">
             <div>
                 <h1 class="text-2xl font-bold text-[rgba(0,0,0,0.95)] tracking-[-0.25px]">Blog Posts</h1>
-                <p class="text-[#615d59] mt-1">Manage xBirds blog content (情報區).</p>
+                <p class="text-[#615d59] mt-1">Manage blog content (情報區).</p>
             </div>
             <div class="flex items-center gap-2">
                 <a href="{{ route('admin.content.blog-categories.index') }}" class="inline-flex items-center px-4 py-2 bg-black/5 text-[rgba(0,0,0,0.95)] text-sm font-semibold rounded-md border border-black/10 hover:bg-black/10 transition-colors">

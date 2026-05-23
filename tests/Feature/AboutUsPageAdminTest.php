@@ -46,7 +46,7 @@ class AboutUsPageAdminTest extends TestCase
         $this->actingAsSuperAdmin();
 
         $response = $this->put(route('admin.page.about-us.update'), [
-            'intro_text' => 'xBirds mission copy.',
+            'intro_text' => 'Platform mission copy.',
             'clear_top_banner_desktop' => false,
             'clear_top_banner_tablet' => false,
             'clear_top_banner_mobile' => false,
@@ -105,7 +105,7 @@ class AboutUsPageAdminTest extends TestCase
             'clients' => ['title' => '我們的客戶', 'logos' => []],
             'faq_items' => [
                 [
-                    'question' => 'What is xBirds?',
+                    'question' => 'What is the platform?',
                     'answer_html' => '<p>A platform.</p>',
                     'is_active' => true,
                 ],
@@ -121,9 +121,9 @@ class AboutUsPageAdminTest extends TestCase
         $response->assertSessionHas('success');
 
         $page = AboutUsPage::instance();
-        $this->assertSame('xBirds mission copy.', $page->intro_text);
+        $this->assertSame('Platform mission copy.', $page->intro_text);
         $this->assertSame('探索', $page->philosophy['items'][0]['title']);
-        $this->assertSame('What is xBirds?', $page->faq_items[0]['question']);
+        $this->assertSame('What is the platform?', $page->faq_items[0]['question']);
         $this->assertStringContainsString('<p>A platform.</p>', $page->faq_items[0]['answer_html']);
 
         $layout = SitePageLayout::forPageKey('about_us');

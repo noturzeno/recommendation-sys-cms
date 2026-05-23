@@ -137,8 +137,8 @@ class SearchApiTest extends TestCase
 
         $response = $this->getJson('/api/search/info');
         $response->assertOk();
-        $response->assertJsonPath('guide_section.title', 'xBirds 專屬攻略');
-        $response->assertJsonPath('info_section.title', 'xBirds 情報區');
+        $response->assertJsonPath('guide_section.title', '專屬攻略');
+        $response->assertJsonPath('info_section.title', '情報區');
         $this->assertNotEmpty($response->json('guide_section.items'));
     }
 

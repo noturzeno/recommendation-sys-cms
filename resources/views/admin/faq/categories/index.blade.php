@@ -17,7 +17,7 @@
     @endif
 
     <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <p class="text-sm text-[#615d59] max-w-2xl">Sidebar jump links on the FAQ page (Figma: 關於xBirds, 賬戶管理, etc.). Slugs are used as in-page anchors.</p>
+        <p class="text-sm text-[#615d59] max-w-2xl">Sidebar jump links on the FAQ page (e.g. 關於平台, 賬戶管理). Slugs are used as in-page anchors.</p>
         <a href="{{ route('admin.page.faq.edit') }}" class="text-sm font-semibold text-[#0075de] hover:underline">← FAQ page banner</a>
     </div>
 

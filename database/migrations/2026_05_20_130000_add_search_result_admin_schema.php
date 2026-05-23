@@ -58,13 +58,13 @@ return new class extends Migration
                         ['value' => 'ranking', 'label' => '綜合排名'],
                     ],
                     'info_section' => [
-                        'title' => 'xBirds 情報區',
+                        'title' => '情報區',
                         'subtitle' => 'Your one-stop platform for vending machines, arcades and more.',
                         'see_more_label' => '查看更多',
                         'see_more_url' => '/blog',
                     ],
                     'guide_section' => [
-                        'title' => 'xBirds 專屬攻略',
+                        'title' => '專屬攻略',
                         'subtitle' => 'Your one-stop platform for vending machines, arcades and more.',
                         'see_more_label' => '查看更多',
                         'see_more_url' => '/blog',

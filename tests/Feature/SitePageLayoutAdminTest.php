@@ -67,7 +67,7 @@ class SitePageLayoutAdminTest extends TestCase
     public function test_guest_cannot_update_collaboration_page(): void
     {
         $response = $this->put(route('admin.page.collaboration.update'), [
-            'hero' => ['heading_line1' => 'XBirds'],
+            'hero' => ['heading_line1' => '平台'],
         ]);
 
         $response->assertRedirect(route('admin.login'));
@@ -117,7 +117,7 @@ class SitePageLayoutAdminTest extends TestCase
 
         $payload = [
             'hero' => [
-                'heading_line1' => 'XBirds',
+                'heading_line1' => '平台',
                 'heading_line2' => '與你一起探索生活',
                 'tagline' => '探索好「機」',
                 'image_path' => 'https://example.com/hero.jpg',
@@ -142,7 +142,7 @@ class SitePageLayoutAdminTest extends TestCase
             ],
             'merchant_section' => [
                 'title' => '歡迎提供商戶資訊',
-                'subtitle' => 'xBirds免費為大家在平台上建立你的商戶專頁',
+                'subtitle' => '本平台免費為大家在平台上建立你的商戶專頁',
                 'image_path' => 'https://example.com/merchant.jpg',
                 'cta_label' => '提供資訊',
                 'cta_url' => 'https://example.com/merchant-info',
@@ -175,7 +175,7 @@ class SitePageLayoutAdminTest extends TestCase
 
         $settings = $layout->collaboration_settings;
         $this->assertIsArray($settings);
-        $this->assertSame('XBirds', $settings['hero']['heading_line1'] ?? null);
+        $this->assertSame('平台', $settings['hero']['heading_line1'] ?? null);
         $this->assertSame('https://example.com/hero.jpg', $settings['hero']['image_path'] ?? null);
         $this->assertSame('廣告投放', $settings['collaboration_tabs'][0]['label'] ?? null);
         $this->assertSame('彈出式廣告', $settings['collaboration_tabs'][0]['items'][0]['title'] ?? null);
@@ -486,7 +486,7 @@ class SitePageLayoutAdminTest extends TestCase
                 'see_more_url' => '/coupons',
             ],
             'features_section' => [
-                'title' => 'xBirds 特色 CMS',
+                'title' => '平台特色 CMS',
                 'subtitle' => 'Features subtitle',
                 'items' => [
                     ['image' => 'https://example.com/f1.jpg', 'label' => 'Feature one'],

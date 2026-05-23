@@ -33,7 +33,7 @@ class GuidePageAdminTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Hero banner');
-        $response->assertSee('xBirds 專屬攻略', false);
+        $response->assertSee('專屬攻略', false);
         $response->assertSee('精選優惠', false);
     }
 
@@ -42,7 +42,7 @@ class GuidePageAdminTest extends TestCase
         $this->actingAsSuperAdmin();
 
         $response = $this->put(route('admin.page.guide.update'), [
-            'top_banner_alt_text' => 'xBirds 專屬攻略',
+            'top_banner_alt_text' => '專屬攻略',
             'top_banner_link_new_tab' => false,
             'clear_top_banner_desktop' => false,
             'clear_top_banner_tablet' => false,
@@ -56,7 +56,7 @@ class GuidePageAdminTest extends TestCase
 
         $response->assertRedirect(route('admin.page.guide.edit'));
         $layout = SitePageLayout::forPageKey('guide');
-        $this->assertSame('xBirds 專屬攻略', $layout->top_banner_alt_text);
+        $this->assertSame('專屬攻略', $layout->top_banner_alt_text);
         $this->assertSame('精選優惠', $layout->guide_settings['featured_promos_section']['title'] ?? null);
     }
 

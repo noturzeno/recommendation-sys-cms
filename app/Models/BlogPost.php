@@ -28,7 +28,7 @@ class BlogPost extends Model
 
     public const GUIDE_BADGE_POINTS_REWARD = 'points_reward';
 
-    public const GUIDE_BADGE_XBIRDS_PICK = 'xbirds_pick';
+    public const GUIDE_BADGE_EDITOR_PICK = 'editor_pick';
 
     protected $fillable = [
         'admin_id',
@@ -189,7 +189,7 @@ class BlogPost extends Model
         return match ($this->guide_badge_type) {
             self::GUIDE_BADGE_DEALS => '著數優惠',
             self::GUIDE_BADGE_POINTS_REWARD => '積分獎賞',
-            self::GUIDE_BADGE_XBIRDS_PICK => 'xBirds 推介',
+            self::GUIDE_BADGE_EDITOR_PICK, 'xbirds_pick' => '編輯推介',
             default => null,
         };
     }
@@ -199,7 +199,7 @@ class BlogPost extends Model
         return match ($this->guide_badge_type) {
             self::GUIDE_BADGE_DEALS => '#CF0000',
             self::GUIDE_BADGE_POINTS_REWARD => '#CE0086',
-            self::GUIDE_BADGE_XBIRDS_PICK => '#0000FF',
+            self::GUIDE_BADGE_EDITOR_PICK, 'xbirds_pick' => '#0000FF',
             default => null,
         };
     }

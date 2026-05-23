@@ -12,14 +12,14 @@ class FaqPageSeeder extends Seeder
     {
         $categories = [
             [
-                'slug' => 'about-xbirds',
-                'label' => '關於xBirds',
+                'slug' => 'about-platform',
+                'label' => '關於平台',
                 'icon_key' => FaqCategory::ICON_ABOUT,
                 'sort_order' => 1,
                 'items' => [
                     [
-                        'question' => 'xBirds 是什麼？',
-                        'answer_html' => '<ol><li>瀏覽 xBirds 網站或 App</li><li>選擇心儀的遊戲機種或優惠</li><li>註冊會員並領取優惠券</li><li>到店體驗並分享評價</li></ol>',
+                        'question' => '本平台是什麼？',
+                        'answer_html' => '<ol><li>瀏覽本平台網站或 App</li><li>選擇心儀的遊戲機種或優惠</li><li>註冊會員並領取優惠券</li><li>到店體驗並分享評價</li></ol>',
                         'layout_mode' => FaqItem::LAYOUT_EXPANDED_SINGLE,
                         'images' => ['/storage/photos/shares/faq-help-01.jpg'],
                         'cta_label' => '立即註冊',
@@ -27,25 +27,25 @@ class FaqPageSeeder extends Seeder
                         'sort_order' => 1,
                     ],
                     [
-                        'question' => 'xBirds 提供哪些服務？',
-                        'answer_html' => '<p>xBirds 整合遊戲機種資訊、門市位置、優惠券及玩家評價，協助你快速找到適合的遊玩體驗。</p>',
+                        'question' => '本平台提供哪些服務？',
+                        'answer_html' => '<p>本平台整合遊戲機種資訊、門市位置、優惠券及玩家評價，協助你快速找到適合的遊玩體驗。</p>',
                         'layout_mode' => FaqItem::LAYOUT_COLLAPSED,
                         'sort_order' => 2,
                     ],
                     [
-                        'question' => '使用 xBirds 需要付費嗎？',
+                        'question' => '使用本平台需要付費嗎？',
                         'answer_html' => '<p>瀏覽資訊及領取優惠券均為免費。實際消費以各門市或活動條款為準。</p>',
                         'layout_mode' => FaqItem::LAYOUT_COLLAPSED,
                         'sort_order' => 3,
                     ],
                     [
-                        'question' => 'xBirds 支援哪些裝置？',
+                        'question' => '本平台支援哪些裝置？',
                         'answer_html' => '<p>支援桌面、平板及手機瀏覽器。建議使用最新版 Chrome、Safari 或 Edge。</p>',
                         'layout_mode' => FaqItem::LAYOUT_COLLAPSED,
                         'sort_order' => 4,
                     ],
                     [
-                        'question' => '如何聯絡 xBirds 客服？',
+                        'question' => '如何聯絡本平台客服？',
                         'answer_html' => '<p>可透過網站「聯絡我們」表單或電郵與我們聯絡，客服會於工作天回覆。</p>',
                         'layout_mode' => FaqItem::LAYOUT_COLLAPSED,
                         'sort_order' => 5,
@@ -89,7 +89,7 @@ class FaqPageSeeder extends Seeder
             ],
             [
                 'slug' => 'partner',
-                'label' => '與xBirds合作',
+                'label' => '與平台合作',
                 'icon_key' => FaqCategory::ICON_PARTNER,
                 'sort_order' => 7,
                 'items' => $this->placeholderItems('合作'),

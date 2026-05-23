@@ -376,7 +376,7 @@
         @include('admin.page.home.partials.blog-section', [
             'sectionKey' => 'info_section',
             'section' => old('info_section', $homeSettings['info_section'] ?? []),
-            'heading' => 'xBirds 情報區',
+            'heading' => '情報區',
             'description' => 'Blog cards for the homepage intelligence section. Pin specific posts or filter by blog category.',
         ])
 
@@ -390,7 +390,7 @@
         @include('admin.page.home.partials.blog-section', [
             'sectionKey' => 'guide_section',
             'section' => old('guide_section', $homeSettings['guide_section'] ?? []),
-            'heading' => 'xBirds 專屬攻略',
+            'heading' => '專屬攻略',
             'description' => 'Guide / strategy blog cards on the homepage.',
         ])
 

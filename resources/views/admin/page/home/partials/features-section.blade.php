@@ -11,8 +11,8 @@
 @endphp
 
 <div class="bg-white rounded-xl border border-black/10 p-6 shadow-[0px_4px_18px_rgba(0,0,0,0.04)]">
-    <h2 class="text-lg font-semibold text-[rgba(0,0,0,0.95)] mb-1">xBirds 特色</h2>
-    <p class="text-sm text-[#615d59] mb-6">Three fixed feature cards with image and label (Figma: xBirds 特色).</p>
+    <h2 class="text-lg font-semibold text-[rgba(0,0,0,0.95)] mb-1">平台特色</h2>
+    <p class="text-sm text-[#615d59] mb-6">Three fixed feature cards with image and label.</p>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
         <div class="md:col-span-2">

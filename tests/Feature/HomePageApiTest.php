@@ -29,11 +29,11 @@ class HomePageApiTest extends TestCase
         $response->assertJsonPath('featured_promos_section.title', '精選優惠');
         $response->assertJsonPath('coupons_section.title', '優惠劵');
         $response->assertJsonPath('top_ranking_section.title', '至 Top 排行榜');
-        $response->assertJsonPath('info_section.title', 'xBirds 情報區');
+        $response->assertJsonPath('info_section.title', '情報區');
         $response->assertJsonPath('latest_promos_section.title', '更多著數 🤩 機不可失！');
-        $response->assertJsonPath('guide_section.title', 'xBirds 專屬攻略');
+        $response->assertJsonPath('guide_section.title', '專屬攻略');
         $response->assertJsonPath('popular_locations_section.title', '人氣機地 🤩 等你發掘！');
-        $response->assertJsonPath('features_section.title', 'xBirds 特色');
+        $response->assertJsonPath('features_section.title', '平台特色');
         $response->assertJsonPath('features_section.items.0.label', '搜羅特色好「機」');
     }
 

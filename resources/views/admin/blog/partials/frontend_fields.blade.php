@@ -14,7 +14,7 @@
 
 <div class="bg-white rounded-xl border border-black/10 p-6 space-y-4 blog-soft-shadow">
     <h3 class="text-lg font-semibold text-[rgba(0,0,0,0.95)]">Frontend display</h3>
-    <p class="text-xs text-[#615d59]">Fields used by the public blog listing and article pages (Figma xBird Guide).</p>
+    <p class="text-xs text-[#615d59]">Fields used by the public blog listing and article pages (guide layout).</p>
 
     <div>
         <label for="primary_category_id" class="block text-sm font-medium text-gray-700 mb-1">Primary category (card headline)</label>

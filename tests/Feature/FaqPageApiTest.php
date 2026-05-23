@@ -40,12 +40,12 @@ class FaqPageApiTest extends TestCase
 
         $categories = $response->json('categories');
         $this->assertCount(7, $categories);
-        $this->assertSame('about-xbirds', $categories[0]['slug']);
-        $this->assertSame('關於xBirds', $categories[0]['label']);
+        $this->assertSame('about-platform', $categories[0]['slug']);
+        $this->assertSame('關於平台', $categories[0]['label']);
 
         $firstItem = $categories[0]['items'][0] ?? null;
         $this->assertNotNull($firstItem);
-        $this->assertSame('xBirds 是什麼？', $firstItem['question']);
+        $this->assertSame('本平台是什麼？', $firstItem['question']);
         $this->assertSame('expanded_single', $firstItem['layout_mode']);
         $this->assertSame('立即註冊', $firstItem['cta']['label'] ?? null);
     }

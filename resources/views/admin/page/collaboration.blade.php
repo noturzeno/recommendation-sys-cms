@@ -71,8 +71,8 @@
                 <div>
                     <label for="hero_heading_line1" class="block text-sm font-medium text-[#31302e] mb-1">Heading line 1</label>
                     <input type="text" id="hero_heading_line1" name="hero[heading_line1]" maxlength="255"
-                        value="{{ old('hero.heading_line1', $hero['heading_line1'] ?? 'XBirds') }}"
-                        placeholder="XBirds"
+                        value="{{ old('hero.heading_line1', $hero['heading_line1'] ?? '平台') }}"
+                        placeholder="平台"
                         class="w-full px-3 py-2 border border-black/10 rounded-md text-sm focus:ring-2 focus:ring-[#097fe8] focus:border-[#097fe8]">
                 </div>
                 <div>
@@ -225,7 +225,7 @@
         ====================================================================== --}}
         <div class="bg-white rounded-xl border border-black/10 p-6 shadow-[0px_4px_18px_rgba(0,0,0,0.04)]">
             <h2 class="text-lg font-semibold text-[rgba(0,0,0,0.95)] mb-1">Merchant info section</h2>
-            <p class="text-sm text-[#615d59] mb-5">Light-blue band below the tabs. Invites merchants to register their business on xBirds (歡迎提供商戶資訊).</p>
+            <p class="text-sm text-[#615d59] mb-5">Light-blue band below the tabs. Invites merchants to register their business on the platform (歡迎提供商戶資訊).</p>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
@@ -245,7 +245,7 @@
                 <div class="md:col-span-2">
                     <label for="merchant_subtitle" class="block text-sm font-medium text-[#31302e] mb-1">Subtitle / description</label>
                     <textarea id="merchant_subtitle" name="merchant_section[subtitle]" maxlength="1024" rows="2"
-                        placeholder="xBirds免費為大家在平台上建立你的商戶專頁…"
+                        placeholder="本平台免費為大家在平台上建立你的商戶專頁…"
                         class="w-full px-3 py-2 border border-black/10 rounded-md text-sm focus:ring-2 focus:ring-[#097fe8] resize-y">{{ old('merchant_section.subtitle', $merchantSection['subtitle'] ?? '') }}</textarea>
                 </div>
                 <div class="md:col-span-2">

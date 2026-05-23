@@ -170,7 +170,7 @@
         {{-- Core values --}}
         <div class="bg-white rounded-xl border border-black/10 p-6 shadow-[0px_4px_18px_rgba(0,0,0,0.04)]">
             @include('admin.page.partials.about-us.section-heading', [
-                'title' => '我們的核心價值 (XBIRDS)',
+                'title' => '我們的核心價值',
                 'description' => 'Six value cards — letter, keyword, copy, and icon.',
             ])
             @include('admin.page.partials.about-us.text-fields', [

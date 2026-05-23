@@ -78,8 +78,8 @@ class SitePageLayout extends Model
                 'subtitle' => '網羅熱門排行榜單，帶你掌握最受歡迎的吃喝玩樂資訊。',
             ],
             'info_section' => [
-                'title' => 'xBirds 情報區',
-                'subtitle' => '掌握獨家玩樂情報，讓你成為 xBirds 達人！',
+                'title' => '情報區',
+                'subtitle' => '掌握獨家玩樂情報，成為達人！',
                 'see_more_label' => '查看更多',
                 'see_more_url' => '/blog',
                 'blog_category_id' => null,
@@ -92,7 +92,7 @@ class SitePageLayout extends Model
                 'items' => [],
             ],
             'guide_section' => [
-                'title' => 'xBirds 專屬攻略',
+                'title' => '專屬攻略',
                 'subtitle' => '精心整理專屬攻略資訊，帶你輕鬆掌握玩樂消費秘訣與精選路線。',
                 'see_more_label' => '查看更多',
                 'see_more_url' => '/blog',
@@ -107,7 +107,7 @@ class SitePageLayout extends Model
                 'shops_by_region' => [],
             ],
             'features_section' => [
-                'title' => 'xBirds 特色',
+                'title' => '平台特色',
                 'subtitle' => '我們帶你發掘生活中每一個精彩時刻！',
                 'items' => [
                     ['image' => null, 'label' => '搜羅特色好「機」'],
@@ -172,7 +172,7 @@ class SitePageLayout extends Model
                 ],
             ],
             'info_section' => [
-                'title' => 'xBirds 情報區',
+                'title' => '情報區',
                 'subtitle' => 'Your one-stop platform for vending machines, arcades and more.',
                 'see_more_label' => '查看更多',
                 'see_more_url' => '/blog',
@@ -181,7 +181,7 @@ class SitePageLayout extends Model
                 'limit' => 12,
             ],
             'guide_section' => [
-                'title' => 'xBirds 專屬攻略',
+                'title' => '專屬攻略',
                 'subtitle' => 'Your one-stop platform for vending machines, arcades and more.',
                 'see_more_label' => '查看更多',
                 'see_more_url' => '/blog',
@@ -199,7 +199,7 @@ class SitePageLayout extends Model
     {
         return [
             'hero' => [
-                'heading_line1' => 'XBirds',
+                'heading_line1' => '平台',
                 'heading_line2' => '與你一起探索生活',
                 'tagline' => '探索好「機」',
                 'image_path' => null,
@@ -221,7 +221,7 @@ class SitePageLayout extends Model
             ],
             'merchant_section' => [
                 'title' => '歡迎提供商戶資訊',
-                'subtitle' => 'xBirds免費為大家在平台上建立你的商戶專頁，助你提升品牌知名度與銷售效益。',
+                'subtitle' => '本平台免費為大家在平台上建立你的商戶專頁，助你提升品牌知名度與銷售效益。',
                 'image_path' => null,
                 'cta_label' => '提供資訊',
                 'cta_url' => '',

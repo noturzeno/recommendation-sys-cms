@@ -63,7 +63,7 @@ class SearchResultPageAdminTest extends TestCase
                 ],
             ],
             'info_section' => [
-                'title' => 'xBirds 情報區',
+                'title' => '情報區',
                 'subtitle' => 'Info subtitle',
                 'see_more_label' => '查看更多',
                 'see_more_url' => '/blog',
@@ -72,7 +72,7 @@ class SearchResultPageAdminTest extends TestCase
                 'limit' => 9,
             ],
             'guide_section' => [
-                'title' => 'xBirds 專屬攻略',
+                'title' => '專屬攻略',
                 'subtitle' => 'Guide subtitle',
                 'see_more_label' => '查看更多',
                 'see_more_url' => '/guides',
@@ -90,7 +90,7 @@ class SearchResultPageAdminTest extends TestCase
         $this->assertSame('探索機種 / 優惠/ 資訊', $settings['search_placeholder'] ?? null);
         $this->assertCount(2, $settings['sort_options'] ?? []);
         $this->assertSame('最受歡迎', $settings['sort_options'][0]['label'] ?? null);
-        $this->assertSame('xBirds 情報區', $settings['info_section']['title'] ?? null);
+        $this->assertSame('情報區', $settings['info_section']['title'] ?? null);
         $this->assertSame(9, $settings['guide_section']['limit'] ?? null);
         $this->assertSame('雀數推介', $settings['offers_sections']['latest_promos']['title'] ?? null);
     }

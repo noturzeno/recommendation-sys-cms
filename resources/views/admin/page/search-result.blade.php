@@ -183,7 +183,7 @@
         @include('admin.page.home.partials.blog-section', [
             'sectionKey' => 'guide_section',
             'section' => is_array($guideSection) ? $guideSection : [],
-            'heading' => '資訊 tab — xBirds 專屬攻略',
+            'heading' => '資訊 tab — 專屬攻略',
             'description' => 'Guide blog cards on the 資訊 search tab.',
             'blogCategories' => $blogCategories,
             'blogPosts' => $blogPosts,
@@ -192,7 +192,7 @@
         @include('admin.page.home.partials.blog-section', [
             'sectionKey' => 'info_section',
             'section' => is_array($infoSection) ? $infoSection : [],
-            'heading' => '資訊 tab — xBirds 情報區',
+            'heading' => '資訊 tab — 情報區',
             'description' => 'Info blog cards on the 資訊 search tab.',
             'blogCategories' => $blogCategories,
             'blogPosts' => $blogPosts,

@@ -21,7 +21,7 @@ return new class extends Migration
                 'top_banner_mobile_image_path' => null,
                 'top_banner_link_url' => null,
                 'top_banner_link_new_tab' => false,
-                'top_banner_alt_text' => 'xBirds 專屬攻略',
+                'top_banner_alt_text' => '專屬攻略',
                 'notification_bar_enabled' => false,
                 'notification_slides' => json_encode([]),
                 'hero_slides' => json_encode([]),

@@ -54,7 +54,7 @@ class FaqPageAdminTest extends TestCase
         $this->actingAsSuperAdmin();
         $this->seed(FaqPageSeeder::class);
 
-        $category = FaqCategory::query()->where('slug', 'about-xbirds')->firstOrFail();
+        $category = FaqCategory::query()->where('slug', 'about-platform')->firstOrFail();
 
         $response = $this->post(route('admin.faq.items.store'), [
             'faq_category_id' => $category->id,

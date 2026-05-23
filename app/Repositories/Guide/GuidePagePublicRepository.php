@@ -26,7 +26,7 @@ class GuidePagePublicRepository
 
         return [
             'hero' => [
-                'title' => $layout->top_banner_alt_text ?: 'xBirds 專屬攻略',
+                'title' => $layout->top_banner_alt_text ?: '專屬攻略',
                 'banner' => [
                     'desktop' => $this->resolveAssetUrl($layout->top_banner_image_path),
                     'tablet' => $this->resolveAssetUrl($layout->top_banner_tablet_image_path),

@@ -15,7 +15,7 @@ class GuidePageApiTest extends TestCase
     public function test_guide_api_returns_hero_and_featured_promotions(): void
     {
         $layout = SitePageLayout::forPageKey('guide');
-        $layout->top_banner_alt_text = 'xBirds 專屬攻略';
+        $layout->top_banner_alt_text = '專屬攻略';
         $layout->guide_settings = [
             'featured_promos_section' => [
                 'title' => '精選優惠',
@@ -49,7 +49,7 @@ class GuidePageApiTest extends TestCase
         $response = $this->getJson('/api/guide');
 
         $response->assertOk();
-        $response->assertJsonPath('hero.title', 'xBirds 專屬攻略');
+        $response->assertJsonPath('hero.title', '專屬攻略');
         $response->assertJsonPath('featured_promos_section.title', '精選優惠');
         $response->assertJsonPath('featured_promotions.0.title', 'Summer Sale');
         $response->assertJsonPath('featured_promotions.0.shop.label', 'Promo Shop');

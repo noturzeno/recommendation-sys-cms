@@ -127,8 +127,8 @@ class CustomerFavoritesApiTest extends TestCase
 
         $guidePost = BlogPost::factory()->create([
             'blog_category_id' => $guideCategory->id,
-            'title_tc' => 'xBirds 專屬攻略文章',
-            'guide_badge_type' => BlogPost::GUIDE_BADGE_XBIRDS_PICK,
+            'title_tc' => '專屬攻略文章',
+            'guide_badge_type' => BlogPost::GUIDE_BADGE_EDITOR_PICK,
             'promo_highlights' => ['9 折起優惠', '免費送優惠券 (價值$100)'],
             'status' => BlogPost::STATUS_PUBLISHED,
         ]);
@@ -144,9 +144,9 @@ class CustomerFavoritesApiTest extends TestCase
         $response->assertSuccessful()
             ->assertJsonPath('tab', 'blog_guide')
             ->assertJsonPath('meta.total', 1)
-            ->assertJsonPath('data.0.post.title', 'xBirds 專屬攻略文章')
-            ->assertJsonPath('data.0.post.guide_badge_type', BlogPost::GUIDE_BADGE_XBIRDS_PICK)
-            ->assertJsonPath('data.0.post.guide_badge_label', 'xBirds 推介')
+            ->assertJsonPath('data.0.post.title', '專屬攻略文章')
+            ->assertJsonPath('data.0.post.guide_badge_type', BlogPost::GUIDE_BADGE_EDITOR_PICK)
+            ->assertJsonPath('data.0.post.guide_badge_label', '編輯推介')
             ->assertJsonPath('data.0.post.guide_badge_color', '#0000FF');
 
         $this->assertCount(2, $response->json('data.0.post.promo_highlights'));
